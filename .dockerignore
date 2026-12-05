@@ -1,0 +1,14 @@
+# Never send these into the Docker build context
+.git/
+.venv/
+__pycache__/
+*.pyc
+data/
+reports/
+notebooks/
+tests/
+*.ipynb
+.pytest_cache/
+.vscode/
+.idea/
+README.md
