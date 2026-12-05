@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SteelGuard AI · Surface Defect Detection</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <header class="header">
+    <div class="logo">
+      <div class="logo-mark"></div>
+      <span class="logo-text">STEELGUARD<span class="accent">.AI</span></span>
+    </div>
+    <div class="status">
+      <span class="status-dot"></span>
+      <span>SYSTEM ONLINE</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-label">INPUT · SURFACE IMAGE</span>
+      </div>
+      <div class="drop-zone" id="drop-zone">
+        <input type="file" id="file-input" accept="image/*" hidden>
+        <div class="drop-content" id="drop-content">
+          <div class="drop-icon">⌬</div>
+          <p class="drop-title">DROP IMAGE HERE</p>
+          <p class="drop-sub">or click to browse · JPG / PNG</p>
+        </div>
+        <div class="image-preview" id="image-preview" hidden>
+          <img id="preview-img" alt="Preview">
+          <div class="scan-line"></div>
+        </div>
+      </div>
+      <button class="btn-primary" id="classify-btn" disabled>
+        <span>▸ INITIATE SCAN</span>
+      </button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-label">OUTPUT · CLASSIFICATION</span>
+        <span class="panel-time" id="inference-time"></span>
+      </div>
+      <div class="result-empty" id="result-empty">
+        <p>AWAITING INPUT</p>
+        <p class="muted">upload an image to begin</p>
+      </div>
+      <div class="result-content" id="result-content" hidden>
+        <div class="result-main">
+          <span class="result-label">DETECTED DEFECT</span>
+          <h2 class="result-class" id="result-class">—</h2>
+          <div class="confidence-display">
+            <span class="confidence-value" id="confidence-value">0.0</span>
+            <span class="confidence-unit">%</span>
+          </div>
+          <div class="confidence-bar">
+            <div class="confidence-fill" id="confidence-fill"></div>
+          </div>
+        </div>
+        <div class="result-alternatives">
+          <span class="alternatives-label">ALTERNATIVES</span>
+          <div id="alternatives-list"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>MODEL: RESNET18 · FROZEN BACKBONE</span>
+    <span>VAL ACCURACY: 97.5%</span>
+    <span>NEU-DET · 6 CLASSES</span>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
