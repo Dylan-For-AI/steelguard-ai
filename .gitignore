@@ -1,5 +1,27 @@
+# Python
 .venv/
 __pycache__/
 *.pyc
+*.pyo
+*.egg-info/
+
+# Jupyter
 .ipynb_checkpoints/
+
+# Data (too large, regenerable)
 data/raw/
+
+# Models (too large, regenerable via training)
+models/
+
+# Generated reports (regenerable)
+reports/
+
+# Test cache
+.pytest_cache/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
