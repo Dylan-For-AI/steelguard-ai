@@ -1,18 +1,9 @@
----
-title: SteelGuard AI
-emoji: 🔍
-colorFrom: blue
-colorTo: purple
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # SteelGuardAI — Surface Defect Classification
 
 A production-style image classifier for industrial surface defect detection, served via FastAPI with a custom cyberpunk UI. Trained on the NEU-DET dataset (6 defect classes), reaching **97.5% validation accuracy** with a frozen ResNet18 backbone.
 
-> **Live demo:** _will be added after deployment_
+> **Live demo:** [https://steelguard-ai-aqzo.onrender.com](https://steelguard-ai-aqzo.onrender.com)
+> *(Note: hosted on Render's free tier, first request may take up to 50s to wake up the instance)*
 
 ---
 
