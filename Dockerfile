@@ -24,4 +24,4 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:7860/api')" || exit 1
 
 # 5. Run
-CMD ["uvicorn", "src.steelguardai.api:app", "--host", "0.0.0.0", "--port", "7860"]
+CMD ["sh", "-c", "uvicorn src.steelguardai.api:app --host 0.0.0.0 --port ${PORT:-7860}"]
