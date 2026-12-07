@@ -1,4 +1,8 @@
 """Shared pytest fixtures."""
+import os
+os.environ["TESTING"] = "1"   # disable rate limiter for tests
+
+# ... ton code existant en dessous
 import io
 from pathlib import Path
 
